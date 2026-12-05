@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Routine Check for Be Bodywise</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#FFFFFF;--soft:#EEF6FC;--cream:#F5F9FD;--ink:#12283D;--mute:#4D6579;--line:#CFE0EE;--blue:#1B4F80;--on-blue:#FFFFFF;--acc:#7CBDEB;--h1:#1B4F80;--h2:#12385E;--ex:#1B4F80;--ex-ink:#FFFFFF;--bp:#2F73B0;--bp-ink:#FFFFFF;--rx:#EEF6FC;--rx-ink:#1B4F80;--hy:#CFE6F8;--hy-ink:#12385E;color-scheme:light}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--line)}
+.logo{font:600 1.5rem "Playfair Display",Georgia,serif}
+.logo small{display:block;font:400 .72rem "Poppins",sans-serif;color:var(--mute)}
+nav{display:flex;gap:6px}
+nav button{background:none;border:0;color:var(--ink);font:500 .95rem "Poppins",sans-serif;padding:10px 14px;border-radius:8px;cursor:pointer}
+nav button:hover{background:var(--soft)}
+main{max-width:860px;margin:0 auto;padding:28px 20px 150px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;padding:34px 28px;border-radius:6px;border-bottom:5px solid var(--acc);margin-bottom:28px}
+h1{font:700 clamp(1.7rem,5vw,2.5rem)/1.15 "Poppins",sans-serif;margin:0}
+.hero p{margin:12px 0 0;max-width:60ch;color:#fff}
+h2{font:600 1.4rem/1.25 "Poppins",sans-serif;margin:0 0 14px}
+h3{font:600 .95rem "Poppins",sans-serif;margin:16px 0 8px;color:var(--ink)}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;margin:0 0 14px;scroll-margin-top:16px}
+.step legend{font-weight:600;padding:0 6px;margin-left:-6px}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--ink);font-weight:600;font-size:.82rem;margin-right:8px}
+.hint{display:block;color:var(--mute);font-weight:400;font-size:.88rem;margin:2px 0 6px 34px}
+.grp:first-of-type h3{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.chip span{display:block;padding:10px 16px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:.92rem;font-weight:500}
+.chip input:hover+span{border-color:var(--acc)}
+.chip input:checked+span{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+label.tx{display:block;font-weight:500;font-size:.92rem;margin:0 0 6px}
+.ob{margin-top:14px}.oc{margin-top:12px}.none{margin:6px 0 0 34px}
+textarea{width:100%;min-height:76px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 .94rem/1.5 "Poppins",sans-serif;resize:vertical}
+textarea:focus{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--blue)}
+details{margin-top:12px;font-size:.9rem;color:var(--mute)}
+summary{cursor:pointer;color:var(--blue);font-weight:500}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.barin{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#prog{margin:0;font-size:.92rem;font-weight:500;flex:1 1 220px}
+#prog.bad{color:var(--blue);font-weight:700;text-decoration:underline}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button.go,button.ghost{font:600 .95rem "Poppins",sans-serif;padding:12px 24px;min-height:44px;border-radius:10px;border:1.5px solid var(--blue);cursor:pointer}
+.go{background:var(--blue);color:var(--on-blue)}
+.ghost{background:transparent;color:var(--blue)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#out{margin-top:40px;scroll-margin-top:16px}
+#out section{margin-bottom:40px}
+.told{background:var(--soft);border-radius:10px;padding:14px 16px}
+.told p{margin:0 0 6px;font-size:.93rem}.told p:last-child{margin:0}.told b{font-weight:600}
+.check{background:var(--bg);border:1px solid var(--line);border-left-width:6px;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.check .lv{font-size:.8rem;font-weight:600;color:var(--mute)}
+.check b{display:block;font-weight:600}
+.check p{margin:4px 0 0;color:var(--mute);font-size:.94rem}
+.l-stop{border-left-color:var(--h2);border-left-width:10px}.l-adjust{border-left-color:var(--bp)}.l-note{border-left-color:var(--acc)}.l-ok{border-left-color:var(--line)}.l-stop .lv{color:var(--h2);font-weight:700}
+.sum{background:var(--soft);border-radius:10px;padding:12px 16px;margin:0 0 12px;font-weight:500}
+.sum b{color:var(--blue);font-size:1.15rem}
+.daily{background:var(--cream);border-radius:10px;padding:12px 16px;margin:0 0 12px;font-size:.94rem}
+.daily b{color:var(--blue)}
+.wk{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:14px 16px;border-top:1px solid var(--line);border-left:6px solid transparent}
+.row:first-child{border-top:0}
+.row.on{border-left-color:var(--acc);background:var(--soft)}
+.dn{font-weight:700}
+.wt p{margin:4px 0 8px;color:var(--mute);font-size:.92rem}
+.wt p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:.84rem;font-weight:600;padding:4px 10px;border-radius:6px}
+.t-ex{background:var(--ex);color:var(--ex-ink)}.t-bp{background:var(--bp);color:var(--bp-ink)}.t-rx{background:var(--rx);color:var(--rx-ink);box-shadow:inset 0 0 0 1.5px var(--blue)}.t-hy{background:var(--hy);color:var(--hy-ink)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.area{border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.area b{display:block}.area p{margin:4px 0 0;color:var(--mute);font-size:.92rem}
+.pick{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.pick b{font-weight:600}.pick p{margin:4px 0 0;font-size:.94rem}.pick .how{color:var(--mute)}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.alt{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.alt b{font-weight:600;font-size:.95rem}.alt p{margin:4px 0 8px;color:var(--mute);font-size:.9rem}
+a.lk{color:var(--blue);font-weight:600;font-size:.88rem;text-decoration:none}
+a.lk:hover{text-decoration:underline}
+.when{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 16px;margin:0}
+.when dt{font-weight:600}.when dd{margin:0;color:var(--mute)}
+.fine{color:var(--mute);font-size:.86rem;margin:12px 0 0}
+footer{margin-top:40px;color:var(--mute);font-size:.84rem;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:520px){header{padding:12px 16px}.row{grid-template-columns:56px 1fr;padding:12px}.hero{padding:26px 20px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Routine Check<small>Routine guide using the Be Bodywise range</small></div>
+<nav><button type="button" id="n1">Your answers</button><button type="button" id="n2" hidden>Your plan</button></nav>
+</header>
+<main id="top">
+<div class="hero">
+<h1>Check your routine before you add another product.</h1>
+<p>Tell us what you want to improve, your skin or scalp type and what you use now. We’ll flag clashes, plan your week and match products from across the Be Bodywise range.</p>
+</div>
+
+<form id="f" onsubmit="return false">
+<fieldset class="step" id="s1"><legend><span class="n">1</span>What do you need help with?</legend><span class="hint">Pick all that apply</span><div class="chips" id="a"></div></fieldset>
+<fieldset class="step" id="s2"><legend><span class="n">2</span>What are your concerns?</legend><span class="hint">Pick all that apply, or describe it below</span><div id="c"></div>
+<p class="hint none" id="cE">Pick an area in step 1 to see concerns.</p><div class="chips oc" id="oc1"></div><div class="ob" id="ob1" hidden><label class="tx" for="t1">Describe your concern in your own words</label><textarea id="t1" placeholder="For example: dark patches on my elbows that get worse in summer"></textarea></div></fieldset>
+<fieldset class="step" id="s3"><legend><span class="n">3</span>What is your skin or scalp type?</legend><span class="hint">You can pick more than one, for example Combination and Sensitive</span>
+<div id="sbBox" hidden><h3>Body skin</h3><div class="chips" id="sb"></div></div>
+<div id="sfBox" hidden><h3>Face skin</h3><div class="chips" id="sf"></div></div>
+<div id="scBox" hidden><h3>Scalp</h3><div class="chips" id="sc"></div></div>
+<details><summary>Not sure? How to tell</summary><p>Wash with a gentle cleanser and apply nothing for two hours. Tight or flaky means dry. Shiny all over means oily. Shiny forehead and nose with drier cheeks means combination. Stings or turns red easily means sensitive. Comfortable means normal.</p></details></fieldset>
+<fieldset class="step" id="s4"><legend><span class="n">4</span>Anything we should be careful about?</legend><span class="hint">Optional. This changes what we suggest</span><div class="chips" id="sit"></div></fieldset>
+<fieldset class="step" id="s5"><legend><span class="n">5</span>What do you use now?</legend><span class="hint">Optional. Pick all that apply</span><p class="hint none" id="uE">Pick an area in step 1 to see products.</p><div id="u"></div><div class="chips oc" id="uplain"></div><div class="ob" id="ob2" hidden><label class="tx" for="t2">Other products or brands you use</label><textarea id="t2" placeholder="For example: Minimalist 10% niacinamide serum, a Himalaya scrub twice a week"></textarea></div></fieldset>
+<fieldset class="step" id="s6"><legend><span class="n">6</span>What has it done so far?</legend><span class="hint">Optional. Pick all that apply</span><div class="chips" id="e"></div>
+<h3>How long have you used it?</h3><div class="chips" id="t"></div>
+<div class="ob" id="ob3" hidden><label class="tx" for="t3">Tell us more in your own words</label><textarea id="t3" placeholder="What happens, when it started, what you tried, what worries you"></textarea></div></fieldset>
+</form>
+
+<div id="out" aria-live="polite"></div>
+
+<footer>General guidance, not medical advice. For painful, spreading, severe or long-lasting problems, or if you are pregnant or on prescription treatment, speak to a doctor. Product names and links come from the Be Bodywise website and may change, so check the product page for current details and prices. This is an unofficial project built for the Mosaic Fellowship challenge. Nothing you type or select is saved or sent anywhere.</footer>
+</main>
+
+<div class="bar"><div class="barin">
+<p id="prog">Still needed: an area and a concern.</p>
+<div class="btns"><button class="ghost" id="reset" type="button">Start over</button><button class="go" id="run" type="button">Check my routine</button></div>
+</div></div>
+
+<script>
+const AREAS=[["body","Body skin"],["face","Face skin"],["sun","Sun protection"],["hair","Hair and scalp"],["nutri","Supplements"]];
+const CONC={
+body:[["b_dry","Dry, flaky skin"],["b_bumps","Rough, bumpy skin (strawberry legs)"],["b_acne","Body acne"],["b_underarm","Dark or smelly underarms"],["b_tone","Tan, dull or uneven tone"],["b_heels","Cracked, rough heels"],["b_stretch","Stretch marks"],["b_muscle","Muscle soreness"]],
+face:[["f_acne","Acne or pimples"],["f_oily","Oily, shiny skin"],["f_dry","Dry or tight skin"],["f_lines","Fine lines"]],
+sun:[["s_face","Daily face sunscreen"],["s_body","Body sunscreen or tan"],["s_preg","Sunscreen safe in pregnancy"]],
+hair:[["h_fall","Hair fall"],["h_thin","Thinning or low density"],["h_dand","Dandruff or flaky scalp"],["h_frizz","Frizzy or damaged hair"],["h_postp","Post-pregnancy hair fall"]],
+nutri:[["n_beauty","Skin, hair and nails"],["n_energy","Low energy or immunity"],["n_sleep","Sleep and stress"],["n_bone","Bones and joints"],["n_muscle","Muscle recovery"]]};
+const ST=[["dry","Dry"],["normal","Normal"],["oily","Oily"],["comb","Combination"],["sens","Sensitive"],["unsure","Not sure"]];
+const SC=[["soily","Oily"],["sdry","Dry"],["sflaky","Flaky"],["ssens","Sensitive or itchy"],["snorm","Normal"],["unsure","Not sure"]];
+const SIT=[["preg","Pregnant or planning to be"],["bf","Breastfeeding"],["rx","Using prescription medicine for skin or hair"],["alg","Allergies, eczema or very reactive skin"]];
+const ROUT={
+body:[["scrub","Body scrub"],["bacid","AHA, BHA or lactic acid lotion or wash"],["bsal","Salicylic or benzoyl peroxide acne wash"],["urea","Urea lotion"],["bnia","Niacinamide body lotion"],["bret","Retinol or retinoid on the body"],["uacid","Acid underarm roll-on"],["shave","Shave, wax or laser hair removal"]],
+face:[["facid","Face acid (glycolic, salicylic, lactic)"],["fret","Retinol or retinoid"],["fvitc","Vitamin C serum"],["fsal","Salicylic or acne face wash"],["fmoist","Face moisturiser"]],
+sun:[["fsun","Face sunscreen every day"],["bsun","Body sunscreen"]],
+hair:[["dandshamp","Anti-dandruff shampoo"],["hserum","Hair growth serum or minoxidil"],["hgummy","Biotin or hair gummies"],["hoil","Hair oil"]],
+nutri:[["multi","Multivitamin"],["mag","Magnesium"],["collagen","Collagen or glutathione"]]};
+const EFF=[["better","Some improvement"],["none","No change yet"],["sting","Stinging, redness or burning"],["dry","More dry or peeling"],["breakout","New breakouts"]];
+const TIME=[["new","Not started yet"],["short","Under 2 weeks"],["mid","2 to 6 weeks"],["long","6 weeks or more"]];
+const T={b_dry:"Softer within 1 to 2 weeks",b_bumps:"Smoother in 4 to 8 weeks",b_acne:"4 to 8 weeks of steady use",b_underarm:"Gradual change over 8 to 12 weeks",b_tone:"8 to 12 weeks, with daily sunscreen",b_heels:"Softer in 1 to 2 weeks, smoother in 3 to 4",b_stretch:"Fading is slow: expect 8 to 12 weeks or more",b_muscle:"Relief within days, if it suits you",f_acne:"4 to 8 weeks",f_oily:"1 to 2 weeks for feel, longer for shine",f_dry:"Less tightness in 1 to 2 weeks",f_lines:"12 weeks or more",s_face:"Protection works the day you apply it",s_body:"Protection from day one, tan fades over weeks",s_preg:"Protection works the day you apply it",h_fall:"Shedding eases over 3 to 6 months",h_thin:"Visible change usually takes 3 to 6 months",h_dand:"Flaking eases in 2 to 4 weeks",h_frizz:"Smoother within days to weeks",h_postp:"3 to 6 months, and shedding often settles on its own",n_beauty:"2 to 3 months of daily use",n_energy:"Several weeks of daily use",n_sleep:"Several weeks of daily use",n_bone:"Long-term daily use",n_muscle:"Days to weeks"};
+// slug, name, concerns, own-key, flags (s skip if sensitive, p avoid in pregnancy or breastfeeding, a active, k kit), description
+const CAT=[
+["salicylic-ceramide-bodywash","1% Salicylic Ceramide Body Wash","b_bumps b_acne","bsal","ap","Exfoliates gently while supporting the skin barrier."],
+["1-salicylic-acid-body-wash","1% Salicylic Acid Body Wash","b_acne b_bumps","bsal","aps","Targets body acne and bumps."],
+["10-urea-lotion-300ml","10% Urea Body Lotion","b_dry b_bumps","urea","","For mild to moderate dry skin. A daily barrier moisturiser."],
+["20-urea-lotion-xp","20% Urea Lotion","b_dry","urea","","For very dry, flaky skin."],
+["triple-milk-deep-hydrating-bodywash","Triple Milk Deep Hydrating Body Wash","b_dry b_tone","","","A hydrating wash for dry, dehydrated skin."],
+["5-aha-bha-bodywash-700ml","5% AHA BHA Exfoliating Body Wash","b_tone b_bumps","bacid","aps","Exfoliates and helps with de-tanning."],
+["6-aha-bha-underarm-roll-on-flora-75ml","6% AHA BHA Underarm Roll-On (Flora)","b_underarm","uacid","ap","For underarm odour and pigmentation."],
+["advanced-underarm-pigmentation-kit","Advanced Underarm Pigmentation Kit","b_underarm","uacid","apk","A kit of 2 built around the 6% AHA BHA roll-on."],
+["20-urea-roll-on-50ml","20% Urea Foot Roll-On","b_heels","","","For cracked and rough heels."],
+["urea-skin-heel-repair-kit","Urea Skin and Heel Repair Kit","b_heels b_dry","","k","A kit of 2 for very dry skin and heels."],
+["anti-stretch-mark-roll-on","Anti-Stretch Mark Serum Roll-On","b_stretch","","","A roll-on serum with Regeneryl for stretch marks."],
+["body-sunscreen-lotion-with-spf-50","De-Tan SPF 50+ Body Sunscreen Lotion","s_body b_tone","bsun","","Body sun protection that also helps with de-tanning."],
+["body-sunscreen-spray-with-spf-50","Body Sunscreen Spray SPF 50","s_body","bsun","","On-the-go sun protection."],
+["body-de-tan-kit","De-Tan Kit","b_tone s_body","bsun","k","A de-tan and sun protection kit."],
+["10-magnesium-lotion-300ml","10% Magnesium Body Lotion","b_muscle n_muscle","","","For muscle soreness and cramps."],
+["daily-hydration-kit","Daily Hydration Kit","b_dry b_heels","","k","For very dry skin and cracked heels."],
+["deep-moisturization-kit","Deep Moisturization Kit","b_dry","","k","A kit for very dry skin."],
+["lightest-mineral-sunscreen-spf50","Lightest Mineral Sunscreen SPF 50+","s_preg s_face","fsun","","Listed on the Be Bodywise site as pregnancy safe."],
+["ultra-light-sunscreen-spf50","Ultra Light Sunscreen SPF 50+","s_face f_lines","fsun","","Broad-spectrum daily face sunscreen."],
+["sun-care-duo-head-to-toe","Sun Care Duo for Face and Body","s_face s_body","fsun","k","A kit of 2 for face and body."],
+["face-body-sunscreen-kit","Daily Sun Shield Kit","s_face s_body","fsun","k","A face and body sunscreen kit."],
+["summer-essentials-kit","Summer Essentials Trio","s_face s_body","fsun","k","A kit of 3 for sun protection."],
+["2-salicylic-acid-face-wash","2% Salicylic Acid Face Wash","f_acne f_oily","fsal","aps","For mild, occasional acne."],
+["acne-control-wash","1% Salicylic Acid Face Wash (Foam)","f_acne f_oily","fsal","ap","A gentler foaming wash for mild, occasional acne."],
+["hydrocolloid-acne-pimple-patch","Hydrocolloid Acne Pimple Patch","f_acne","","","Spot patches for pimples."],
+["1-peptide-ceramide-moisturizer","1% Peptide and Ceramide Moisturizer","f_dry f_lines f_acne f_oily","fmoist","","Repairs the skin barrier."],
+["collagen-skin-gummies","Collagen Builder Gummies","n_beauty f_lines","collagen","p","Supports fine lines and hydration."],
+["hair-health-gummies","Biotin Hair Gummies","h_fall h_thin n_beauty","hgummy","p","For stage 1 hair loss."],
+["hair-fall-control-shampoo","Keratin Shampoo for Hair Fall","h_fall h_frizz","","","For hair fall with dry, frizzy hair."],
+["hair-growth-serum-roll-on","Advanced Hair Growth Serum (Rosemary)","h_thin h_fall","hserum","p","For hair thinning, with a roll-on applicator."],
+["hair-growth-serum-spray","Hair Growth Serum Spray","h_thin","hserum","p","A mess-free spray for thinning."],
+["folli-advanced-plus-hair-growth-serum","Folli Advanced+ Hair Growth Serum Roll-On","h_thin","hserum","p","3% Redensyl and 3% rosemary, with a microneedle applicator."],
+["hair-growth-pack-rosemary-roll-on-xp-2","Advanced Hair Growth Pack with Roll-On","h_thin","hserum","pk","A kit of 2 for stage 2 hair loss."],
+["scalp-massager","Scalp Massager","h_fall h_thin","","","Helps with product application and scalp comfort."],
+["1-zpto-anti-dandruff-shampoo","1% ZPTO Anti-Dandruff Shampoo","h_dand","dandshamp","","For dandruff and dryness."],
+["1-ketoconazole-dandruff-shampoo-250ml","1% Ketoconazole Anti-Dandruff Shampoo","h_dand","dandshamp","","For dandruff control."],
+["anti-dandruff-serum","Anti-Dandruff Serum (Tea Tree Oil)","h_dand","","","For dandruff and scalp inflammation."],
+["anti-frizz-serum","Frizz Control and Damage Repair Hair Serum","h_frizz","","","For frizzy, unruly hair."],
+["hair-strengthening-serum","Hair Strengthening Serum (Argan Oil)","h_frizz","","","For frizzy, unruly hair."],
+["deep-moisturizing-conditioner","Keratin Conditioner","h_frizz","","","For dry, frizzy hair."],
+["biotin-hair-gummies-breastfeeding-moms-30n-xp","Hair Gummies for Post-Pregnancy Hair Fall","h_postp","hgummy","","Made for post-pregnancy hair fall. Check with your doctor if breastfeeding."],
+["multivitamin-gummies","Multivitamin Gummies","n_energy","multi","p","To support energy and immunity."],
+["magnesium-glycinate-gummies-60n","5-in-1 Magnesium Gummies with Glycinate and Vitamin D3","n_sleep n_muscle","mag","p","To support a regular sleep cycle."],
+["calcium-gummies","Calcium Gummies","n_bone","","p","For bones and joint health."]
+].map(([slug,n,cc,own,fl,d])=>({slug,n,cc:cc.split(" "),own,fl,d}));
+const HOW={"6-aha-bha-underarm-roll-on-flora-75ml":"At night on clean, dry skin. Start 3 nights a week, then nightly if there is no irritation. Not on freshly shaved or waxed skin.","20-urea-roll-on-50ml":"Nightly on clean, dry heels.","10-urea-lotion-300ml":"Every day, within minutes of bathing.","20-urea-lotion-xp":"Every day, within minutes of bathing.","1-salicylic-acid-body-wash":"In the shower on the days shown in your week. Leave on briefly, rinse well, then moisturise.","salicylic-ceramide-bodywash":"In the shower on the days shown in your week, then moisturise.","5-aha-bha-bodywash-700ml":"In the shower on the days shown in your week, then moisturise.","body-sunscreen-lotion-with-spf-50":"Every morning on exposed skin. Reapply every 2 to 3 hours outdoors.","ultra-light-sunscreen-spf50":"Every morning as the last step. Reapply every 2 to 3 hours outdoors.","lightest-mineral-sunscreen-spf50":"Every morning as the last step. Reapply every 2 to 3 hours outdoors."};
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const LBL={};[AREAS,...Object.values(CONC),ST,SC,SIT,...Object.values(ROUT),EFF,TIME].forEach(l=>l.forEach(([k,v])=>{if(!LBL[k])LBL[k]=v}));
+const $=id=>document.getElementById(id);
+const reduce=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const go=el=>el.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"});
+const vals=n=>[...document.querySelectorAll('input[name="'+n+'"]:checked')].map(i=>i.value);
+const chipHTML=(list,type,name)=>list.map(([v,l])=>'<label class="chip"><input type="'+type+'" name="'+name+'" value="'+v+'"><span>'+l+'</span></label>').join("");
+const chips=(id,list,type,name)=>{$(id).innerHTML=chipHTML(list,type,name)};
+const groups=(id,map,name)=>{$(id).innerHTML=AREAS.filter(([k])=>map[k]).map(([k,t])=>'<div class="grp" data-a="'+k+'"><h3>'+t+'</h3><div class="chips">'+chipHTML(map[k],"checkbox",name)+'</div></div>').join("")};
+const oth=i=>'<label class="chip"><input type="checkbox" name="ox" value="t'+i+'"><span>Other</span></label>';
+chips("a",AREAS,"checkbox","a");groups("c",CONC,"c");chips("sb",ST,"checkbox","sb");chips("sf",ST,"checkbox","sf");chips("sc",SC,"checkbox","sc");chips("sit",SIT,"checkbox","sit");
+groups("u",ROUT,"u");chips("uplain",[["plain","None of these"]],"checkbox","u");$("uplain").insertAdjacentHTML("beforeend",oth(2));$("oc1").innerHTML=oth(1);chips("e",EFF,"checkbox","e");$("e").insertAdjacentHTML("beforeend",oth(3));chips("t",TIME,"radio","t");
+
+function layout(){
+  const A=new Set(vals("a"));
+  $("cE").hidden=$("uE").hidden=A.size>0;
+  const OX=new Set(vals("ox"));[1,2,3].forEach(i=>{$("ob"+i).hidden=!OX.has("t"+i)});
+  document.querySelectorAll(".grp").forEach(g=>{const on=A.has(g.dataset.a);g.hidden=!on;if(!on)g.querySelectorAll("input").forEach(i=>i.checked=false)});
+  $("sbBox").hidden=!A.has("body");$("sfBox").hidden=!(A.has("face")||A.has("sun"));$("scBox").hidden=!A.has("hair");
+  [["sbBox","sb"],["sfBox","sf"],["scBox","sc"]].forEach(([b,n])=>{if($(b).hidden)document.querySelectorAll('input[name="'+n+'"]').forEach(i=>i.checked=false)});
+  $("s3").hidden=!(A.has("body")||A.has("face")||A.has("sun")||A.has("hair"));
+  [...document.querySelectorAll(".step")].filter(s=>!s.hidden).forEach((s,i)=>s.querySelector(".n").textContent=i+1);
+}
+function missing(){
+  const A=new Set(vals("a"));
+  if(!A.size)return["s1","Pick at least one area in step 1."];
+  if(!vals("c").length&&!(vals("ox").includes("t1")&&$("t1").value.trim()))return["s2","Pick at least one concern in step 2."];
+  if(A.has("body")&&!vals("sb").length)return["s3","Pick your body skin type in step 3. Choose Not sure if you don’t know."];
+  if(A.has("face")&&!vals("sf").length)return["s3","Pick your face skin type in step 3. Choose Not sure if you don’t know."];
+  return null;
+}
+function upd(){
+  const p=$("prog"),m=missing();p.className="";
+  p.textContent=m?"Still needed: "+m[1].replace(/^Pick /,"").replace(/ in step \d\..*$/,"").replace(/^your /,"your ")+".":"Ready. The more you tell us, the sharper the check.";
+}
+$("f").addEventListener("input",e=>{if(e.target.tagName==="TEXTAREA")upd()});
+$("f").addEventListener("change",e=>{
+  const n=e.target.name;
+  if(n==="a")layout();
+  if(n==="ox"){layout();if(e.target.checked)$(e.target.value).focus()}
+  if(n==="u"&&e.target.value==="plain"&&e.target.checked){const o=document.querySelector('input[name="ox"][value="t2"]');if(o){o.checked=false;layout()}}
+  if(n==="u"&&e.target.checked)document.querySelectorAll('input[name="u"]').forEach(i=>{if(i!==e.target&&(e.target.value==="plain"||i.value==="plain"))i.checked=false});
+  upd();
+});
+layout();upd();
+
+function run(){
+  const m=missing();
+  if(m){const p=$("prog");p.className="bad";p.textContent=m[1];go($(m[0]));return}
+  try{
+  const A=new Set(vals("a")),c=new Set(vals("c")),sb=new Set(vals("sb")),sf=new Set(vals("sf")),sc=new Set(vals("sc")),sit=new Set(vals("sit")),u=new Set(vals("u")),eff=new Set(vals("e")),tm=vals("t")[0]||"new";
+  u.delete("plain");
+  const OXs=new Set(vals("ox")),txt=["t1","t2","t3"].filter(t=>OXs.has(t)).map(t=>$(t).value).join(" ").toLowerCase();
+  const found=[];
+  const tk=(re,fn,label)=>{const x=txt.match(re);if(!x)return;const pre=txt.slice(Math.max(0,x.index-16),x.index);if(/(\bno|\bnot|n['’]t|never|without|stopped|quit)\s*(using|use|any|taking|a|an|the)?\s*$/.test(pre))return;if(fn())found.push(label)};
+  const addU=k=>()=>{if(u.has(k))return false;u.add(k);return true};
+  tk(/retinol|tretinoin|adapalene|retin-a/,addU(A.has("face")?"fret":"bret"),"a retinoid");
+  tk(/vitamin c|vit c/,addU("fvitc"),"vitamin C");
+  tk(/glycolic|\baha\b|\bbha\b|lactic|mandelic|salicylic/,addU(A.has("face")?"facid":"bacid"),"an acid product");
+  tk(/benzoyl|panoxyl/,addU("bsal"),"benzoyl peroxide");
+  tk(/scrub/,addU("scrub"),"a scrub");tk(/\burea\b/,addU("urea"),"urea");
+  tk(/minoxidil|rogaine/,addU("hserum"),"minoxidil");
+  tk(/ketoconazole|nizoral|head (&|and) shoulders|dandruff shampoo/,addU("dandshamp"),"an anti-dandruff shampoo");
+  tk(/biotin/,addU("hgummy"),"biotin");tk(/magnesium/,addU("mag"),"magnesium");tk(/multivit/,addU("multi"),"a multivitamin");tk(/collagen|glutathione/,addU("collagen"),"collagen or glutathione");
+  tk(/shav|waxing|\bwax\b|laser/,addU("shave"),"hair removal");
+  const preg=sit.has("preg")||/pregnan/.test(txt),bf=sit.has("bf")||/breastfe|nursing mother|lactating/.test(txt),pg=preg||bf;
+  const rx=sit.has("rx")||/minoxidil|finasteride|isotretinoin|accutane|prescri/.test(txt);
+  const alg=sit.has("alg")||/allerg|eczema|psoriasis|dermatitis|rosacea/.test(txt);
+  if(/\bsting|\bburn(ing|s)?\b|rash|blister/.test(txt))eff.add("sting");
+  const sensB=sb.has("sens")||alg,sensF=sf.has("sens")||alg,sens=sensB||sensF;
+  const paused=eff.has("sting");
+  const ck=[],add=(l,t,x)=>ck.push({l,t,x});
+
+  if(/swell|hives|trouble breathing|difficulty breathing/.test(txt))add("stop","Get medical help for swelling or breathing trouble","Swelling, hives or trouble breathing after using a product can be an allergic reaction. Stop the product and seek medical care now.");
+  if(paused)add("stop","Pause your actives for 7 to 10 days","Stinging, redness or burning means your skin barrier is overloaded. Use only a plain moisturiser and sunscreen, then bring back one active at a time. If it doesn’t settle in a week or two, see a dermatologist.");
+  if(eff.has("dry"))add("adjust","Cut back on exfoliating","Dryness or peeling usually means too much exfoliation. Halve how often you use scrubs and acids, and moisturise within minutes of bathing.");
+  if(eff.has("breakout"))add("adjust","Stop the newest product first","New breakouts can come from a new product or from using too many at once. Drop the most recent addition, patch test before bringing it back, and see a dermatologist if it keeps happening.");
+  if(u.has("bret")&&(u.has("scrub")||u.has("bacid")))add("adjust","Body retinoid plus exfoliants","Using these on the same skin is a common cause of irritation. Keep them on separate nights, as the weekly plan does.");
+  else if(u.has("bsal")&&(u.has("scrub")||u.has("bacid")||u.has("bret")))add("adjust","Acne wash plus exfoliants","Salicylic or benzoyl peroxide washes are already drying. Layering acids, scrubs or a retinoid on top raises the chance of redness and peeling, so they get separate days.");
+  else if(u.has("scrub")&&u.has("bacid"))add("adjust","Two exfoliators stacked","A scrub and an acid product do the same job twice. Use the scrub once a week at most and keep the acid on different nights.");
+  if(u.has("fret")&&u.has("facid"))add("adjust","Face retinoid plus face acid","Using both on the same night is a common cause of irritation. Alternate nights, as the weekly plan does.");
+  if(u.has("shave")&&(u.has("uacid")||c.has("b_underarm")))add("adjust","Wait after hair removal","Acid roll-ons sting on freshly shaved or waxed skin. Apply at night and leave at least a day after hair removal.");
+  if(sb.has("sens")&&u.has("scrub"))add("adjust","Skip the scrub for now","Sensitive skin usually does better with a gentle acid or urea than with physical scrubbing.");
+  if((u.has("fret")||u.has("facid"))&&!u.has("fsun"))add("adjust","Face actives need daily sunscreen","Retinoids and acids make skin more sun-sensitive. Add a broad-spectrum SPF every morning.");
+  else if(u.has("scrub")||u.has("bacid")||u.has("bret")||u.has("uacid")||c.has("b_underarm")||c.has("b_bumps"))add("note","Use sunscreen on exposed skin","AHAs and retinoids make skin more sun-sensitive, and sun exposure undoes pigmentation progress.");
+  if(pg){const act=["fret","bret","facid","bacid","uacid","bsal","fsal"].some(k=>u.has(k));
+    add(act?"adjust":"note","Check with your doctor first","Retinoids, salicylic acid and some other actives, as well as supplements, are usually reviewed with a doctor during pregnancy or breastfeeding. We’ve left acid-based and supplement suggestions out of your picks."+(act?" Ask your doctor about the products you already use.":""))}
+  if(rx)add("note","You use prescription treatment","Check with your prescriber before adding any new active, serum or supplement, so nothing interferes with your treatment.");
+  if(alg)add("note","Go slowly with new products","With allergies, eczema or reactive skin, patch test every new product on a small area for 24 hours, and avoid actives during a flare.");
+  if(c.has("h_thin")||c.has("h_fall"))add("note","When hair loss needs a doctor","Sudden, patchy or heavy hair loss, or hair loss with tiredness or irregular periods, is worth a doctor’s visit. Be Bodywise also lists free online doctor consultations on its site.");
+  if(c.has("n_sleep"))add("note","Sleep problems that persist","If poor sleep or stress lasts more than a few weeks, speak to a doctor. A supplement is a support, not a fix.");
+  if(tm==="mid"&&eff.has("none"))add("note","It may simply be early","Most actives need 4 to 8 weeks, and hair products 3 to 6 months. If there’s no irritation, staying consistent is usually the right call.");
+  if(tm==="long"&&eff.has("none")&&!eff.has("better"))add("adjust","Six weeks with no change is worth rethinking","Check that you use each product often enough, on the right area, and that it targets your actual concern. If nothing shifts after another few weeks, see a dermatologist.");
+
+  const cs=new Set(c);if(pg&&(cs.has("s_face")||cs.has("s_body")))cs.add("s_preg");
+  const pass=p=>!(sens&&p.fl.includes("s"))&&!(pg&&p.fl.includes("p"))&&!(paused&&p.fl.includes("a"));
+  const matches=k=>{const l=CAT.filter(p=>p.cc.includes(k)&&pass(p));return pg?l.sort((x,y)=>y.cc.includes("s_preg")-x.cc.includes("s_preg")):l};
+  const P=[];
+  cs.forEach(k=>{const p=matches(k).find(p=>!p.fl.includes("k")&&!(p.own&&u.has(p.own))&&!P.some(x=>x.slug===p.slug));if(p)P.push(p)});
+  const alts=[];
+  cs.forEach(k=>matches(k).forEach(p=>{if(!P.some(x=>x.slug===p.slug)&&!alts.some(x=>x.slug===p.slug))alts.push(p)}));
+  if(u.has("hgummy")||P.some(p=>p.slug==="hair-health-gummies"))add("note","Biotin and lab tests","High-dose biotin can interfere with some blood tests. Tell your doctor or lab that you take it.");
+  if(!ck.length)add("ok","No clashes found","Nothing in what you’ve told us conflicts. The plan below keeps it that way.");
+
+  const body=[],face=[];
+  const has=s=>P.some(p=>p.slug===s);
+  if(!paused){
+    if(u.has("bret")&&!pg)body.push(["Your retinoid",2,"rx","Apply to dry skin at night as directed on its label, then moisturise."]);
+    if(u.has("bsal")&&!pg)body.push(["Acne wash",2,"bp","Wash in the shower, leave on for a minute, rinse well, then moisturise."]);
+    if(has("1-salicylic-acid-body-wash"))body.push(["Salicylic body wash",3,"ex","Wash, leave on briefly, rinse well, then moisturise."]);
+    if(has("salicylic-ceramide-bodywash"))body.push(["Salicylic ceramide wash",3,"ex","Wash, leave on briefly, rinse well, then moisturise."]);
+    if(u.has("bacid")&&!pg)body.push(["Acid product",sensB?2:3,"ex","Apply to clean, dry skin at night. Moisturise after if your skin feels tight."]);
+    if(has("5-aha-bha-bodywash-700ml"))body.push(["AHA BHA body wash",2,"ex","Massage in the shower, rinse well, then moisturise."]);
+    if(!sensB&&u.has("scrub"))body.push(["Scrub",1,"ex","Massage gently for about a minute in the shower, rinse, then moisturise."]);
+    if(u.has("fret")&&!pg)face.push(["Your retinoid",2,"rx","Apply to dry skin at night as directed, then moisturise."]);
+    if(u.has("facid")&&!pg)face.push(["Face acid",2,"ex","Apply at night to clean, dry skin, then moisturise."]);
+  }
+  const plan=acts=>{let free=[0,1,2,3,4,5,6];const d=DAYS.map(()=>[]);acts.forEach(([n,k,t,h])=>{k=Math.min(k,free.length);if(!k)return;const ch=Array.from({length:k},(_,i)=>free[Math.floor(i*free.length/k)]);ch.forEach(x=>d[x].push([n,t,h]));free=free.filter(x=>!ch.includes(x))});return d};
+  const bd=plan(body),fd=plan(face);
+  const showWeek=A.has("body")||A.has("face");
+  const rowsHTML=DAYS.map((_,i)=>{const it=[...bd[i].map(x=>["Body: "+x[0],x[1],x[2]]),...fd[i].map(x=>["Face: "+x[0],x[1],x[2]])];
+    return '<li class="row'+(it.length?' on':'')+'"><div class="dn">'+DAYS[i]+'</div><div class="wt">'+(it.length?it.map(([n,t,h])=>'<span class="tag t-'+t+'">'+n+'</span><p>'+h+'</p>').join(""):'<span class="tag t-hy">Rest night</span><p>Moisturise only and let your skin recover.</p>')+'</div></li>'}).join("");
+  const nAct=DAYS.filter((_,i)=>bd[i].length||fd[i].length).length;
+  const sum=paused?'Actives are paused this week. Moisturise and use sunscreen only.':nAct?'<b>'+nAct+'</b> active '+(nAct===1?'night':'nights')+' and <b>'+(7-nAct)+'</b> rest '+(7-nAct===1?'night':'nights')+' this week.':'A hydration-only week. Nothing you’ve told us needs exfoliating actives.';
+
+  const side=[];
+  if((c.has("b_underarm")||u.has("uacid"))&&!pg)side.push(["Underarms",paused?"Resume after your break, starting 3 nights a week.":"Acid roll-on at night on clean, dry skin. Not on the same day as shaving or waxing."]);
+  if(c.has("b_heels"))side.push(["Heels","Foot roll-on nightly on clean, dry heels. It doesn’t clash with your body plan."]);
+  if(c.has("h_dand"))side.push(["Scalp","Wash with one medicated shampoo 2 to 3 times a week and leave it on for a few minutes. Don’t stack two medicated shampoos unless a doctor says so."]);
+  if(c.has("h_thin")||c.has("h_fall")||c.has("h_postp"))side.push(["Hair","Apply serums to a clean, dry scalp as directed and give any hair product 3 to 6 months before judging it."]);
+  if(A.has("sun")||A.has("face")||A.has("body"))side.push(["Sun","Sunscreen every morning on face and exposed skin. Reapply every 2 to 3 hours outdoors."]);
+  if(A.has("nutri")&&!pg)side.push(["Supplements","Take them as directed on the pack. Don’t double up on products with the same ingredient, such as two biotin products."]);
+
+  const names=l=>[...l].map(k=>LBL[k]).filter(Boolean).join(", ");
+  const told='<section><h2>What you told us</h2><div class="told"><p><b>Looking at:</b> '+names(A)+'</p><p><b>Concerns:</b> '+names(c)+'</p>'+
+   (sb.size?'<p><b>Body skin:</b> '+names(sb)+'</p>':'')+(sf.size?'<p><b>Face skin:</b> '+names(sf)+'</p>':'')+(sc.size?'<p><b>Scalp:</b> '+names(sc)+'</p>':'')+
+   (u.size?'<p><b>Using now:</b> '+names(u)+'</p>':'')+(found.length?'<p><b>Picked up from your notes:</b> '+found.join(", ")+'. This is keyword matching, not AI. If it’s wrong, edit your notes and check again.</p>':'')+'</div></section>';
+
+  const link=p=>'<a class="lk" href="https://bebodywise.com/product/'+p.slug+'" target="_blank" rel="noopener">View on Be Bodywise</a>';
+  const lv={stop:"Pause",adjust:"Adjust",note:"Note",ok:"All clear"};
+  $("out").innerHTML=told+
+   '<section><h2>What we found</h2>'+ck.map(x=>'<div class="check l-'+x.l+'"><span class="lv">'+lv[x.l]+'</span><b>'+x.t+'</b><p>'+x.x+'</p></div>').join("")+'</section>'+
+   '<section><h2>'+(showWeek?'Your week':'Your routine')+'</h2>'+
+   (showWeek?'<p class="sum">'+sum+'</p><p class="daily"><b>Every day:</b> moisturise within minutes of bathing. <b>Every morning:</b> sunscreen on exposed skin.</p><ol class="wk">'+rowsHTML+'</ol><p class="fine">Rule used: never more than one exfoliating or irritating product on the same area on the same day.</p>':'')+
+   (side.length?'<div class="areas">'+side.map(s=>'<div class="area"><b>'+s[0]+'</b><p>'+s[1]+'</p></div>').join("")+'</div>':'')+'</section>'+
+   '<section><h2>Products worth adding</h2>'+(P.length?P.map(p=>'<div class="pick"><b>Be Bodywise '+p.n+'</b><p>'+p.d+'</p><p class="how">'+(HOW[p.slug]||"Use as directed on the pack. Patch test on a small area first.")+'</p><p>'+link(p)+'</p></div>').join(""):'<div class="pick"><p>You already use what your concerns call for. The biggest gain now is using it consistently, not buying more.</p></div>')+'<p class="fine">One pick per concern, only where your current routine has a gap.</p></section>'+
+   (alts.length?'<section><h2>Our alternatives for you</h2><p class="fine" style="margin:0 0 12px">More Be Bodywise options for your concerns, whether you want to switch from what you use now or add to it.</p><div class="alts">'+alts.slice(0,12).map(p=>'<div class="alt"><b>Be Bodywise '+p.n+'</b><p>'+p.d+'</p>'+link(p)+'</div>').join("")+'</div></section>':'')+
+   '<section><h2>What to expect</h2><dl class="when">'+[...c].map(k=>'<dt>'+LBL[k]+'</dt><dd>'+T[k]+'</dd>').join("")+'</dl><p class="fine">Typical ranges, not guarantees. Skin and hair vary, and consistency matters more than strength.</p></section>'+
+   '<div class="btns"><button class="ghost" id="edit" type="button">Edit my answers</button></div>';
+  $("edit").addEventListener("click",()=>go($("top")));
+  $("n2").hidden=false;
+  $("prog").className="";$("prog").textContent="Your plan is ready below. Change any answer and check again.";
+  go($("out"));
+  }catch(err){
+    $("out").innerHTML='<p class="fine">Something went wrong building your plan. Choose Start over and try again.</p>';
+  }
+}
+$("run").addEventListener("click",run);
+$("reset").addEventListener("click",()=>{$("f").reset();$("out").innerHTML="";$("n2").hidden=true;layout();upd();window.scrollTo(0,0)});
+$("n1").addEventListener("click",()=>go($("top")));
+$("n2").addEventListener("click",()=>go($("out")));
+</script>
+</body>
+</html>
